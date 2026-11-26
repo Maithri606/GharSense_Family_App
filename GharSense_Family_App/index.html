@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f4ed" />
+  <title>GharSense | A happier, smarter home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="authView" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">g</span><span>GharSense</span></div>
+      <div class="auth-art-copy">
+        <span class="eyebrow light-eyebrow">A happier, smarter home</span>
+        <h1>One home.<br><em>One shared plan.</em></h1>
+        <p>Bring your family’s essentials, spending and everyday planning together in one calm, simple space.</p>
+      </div>
+      <div class="auth-art-bottom">
+        <div class="art-stat"><strong>01</strong><span>Know what<br>your home needs</span></div>
+        <div class="art-stat"><strong>02</strong><span>Plan before<br>things run out</span></div>
+        <div class="art-stat"><strong>03</strong><span>Understand<br>family spending</span></div>
+      </div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-mobile-brand brand"><span class="brand-mark">g</span><span>GharSense</span></div>
+      <div class="auth-card">
+        <div id="authHeading">
+          <span class="eyebrow">WELCOME HOME</span>
+          <h2>Sign in to your home</h2>
+          <p class="muted">Your family’s household space is waiting.</p>
+        </div>
+        <form id="signInForm" class="auth-form">
+          <label>Email address<input id="signInEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input id="signInPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6"></label>
+          <div class="form-between"><span></span><button type="button" class="text-button" id="forgotLink">Forgot password?</button></div>
+          <button class="btn btn-primary btn-wide" type="submit">Sign in <span>→</span></button>
+        </form>
+        <form id="signUpForm" class="auth-form hidden">
+          <label>Your name<input id="signUpName" type="text" placeholder="e.g. Ananya Sharma" required maxlength="60"></label>
+          <label>Email address<input id="signUpEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Create password<input id="signUpPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password"></label>
+          <label>Confirm password<input id="signUpConfirm" type="password" placeholder="Enter password again" required minlength="6" autocomplete="new-password"></label>
+          <button class="btn btn-primary btn-wide" type="submit">Create my account <span>→</span></button>
+        </form>
+        <form id="resetForm" class="auth-form hidden">
+          <p class="muted">Enter your registered email. We’ll send you a password-reset link.</p>
+          <label>Email address<input id="resetEmail" type="email" placeholder="you@example.com" required></label>
+          <button class="btn btn-primary btn-wide" type="submit">Send reset link <span>→</span></button>
+          <button type="button" class="text-button centered" id="backToSignIn">Back to sign in</button>
+        </form>
+        <div id="authError" class="inline-message error hidden"></div>
+        <div class="auth-switch" id="authSwitch">New to GharSense? <button type="button" class="text-button" id="showSignUp">Create a family account</button></div>
+        <div class="auth-note"><span class="lock-dot">⌑</span> Your household data is private to your family account.</div>
+      </div>
+      <p class="auth-footer">Thoughtfully made for everyday family life.</p>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="#"><span class="brand-mark">g</span><span>GharSense</span></a>
+      <div class="home-switcher">
+        <div class="home-avatar">⌂</div>
+        <div class="home-switch-text"><strong id="sideHomeName">Our Home</strong><small id="sideFamilyCount">Family space</small></div>
+        <span class="switch-chevron">⌄</span>
+      </div>
+      <div class="nav-label">YOUR HOME</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-page="inventory"><span class="nav-icon">▤</span> Home inventory <span id="inventoryNavCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-page="activity"><span class="nav-icon">↗</span> Purchases & usage</button>
+        <button class="nav-item" data-page="expenses"><span class="nav-icon">₹</span> Family expenses</button>
+        <button class="nav-item" data-page="forecast"><span class="nav-icon">⌁</span> Forecast studio</button>
+        <button class="nav-item" data-page="insights"><span class="nav-icon">✳</span> Family insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-spark">✳</span><strong>A little more prepared,<br>a little less stressed.</strong><p>Small records today help your family plan better tomorrow.</p></div>
+        <button class="profile-row" id="profileButton"><span class="profile-avatar" id="profileInitials">U</span><span class="profile-details"><strong id="profileName">User</strong><small id="profileEmail">user@email.com</small></span><span class="more-dots">···</span></button>
+        <button class="signout-button" id="signOutButton">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><div class="breadcrumb">YOUR FAMILY SPACE <span>/</span> <strong id="breadcrumbPage">OVERVIEW</strong></div><div class="mobile-brand brand"><span class="brand-mark">g</span><span>GharSense</span></div></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><button class="top-icon" id="quickAddButton" title="Add household item">＋</button><div class="top-avatar" id="topAvatar">U</div></div>
+      </header>
+      <div class="page-wrap">
+        <section id="page-overview" class="page active">
+          <div class="welcome-row"><div><span class="eyebrow">YOUR HOME AT A GLANCE</span><h1>Good day, <span id="welcomeName">there</span> <span class="wave">✳</span></h1><p class="muted">Here’s what’s happening around your home today.</p></div><button class="btn btn-primary" id="overviewAddButton">＋ Add an item</button></div>
+          <div class="family-banner"><div class="banner-copy"><span class="banner-kicker">A SHARED SPACE FOR YOUR FAMILY</span><h2 id="bannerHomeName">Welcome to your home</h2><p>Keep the little things organised, so family life feels a little easier.</p><button class="banner-link" data-goto="inventory">Explore your inventory <span>→</span></button></div><div class="banner-illustration"><div class="sun"></div><div class="house-art"><div class="roof"></div><div class="house-body"><div class="window"></div><div class="door"></div></div><div class="plant plant-a">♣</div><div class="plant plant-b">♣</div></div></div></div>
+          <div class="section-heading"><div><h3>Your household overview</h3><p class="muted">A quick look at the essentials.</p></div><span class="subtle-tag">LIVE SUMMARY</span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon sage">▤</span><span class="metric-caption">IN YOUR HOME</span></div><strong id="metricItems">0</strong><p>Tracked household items</p><div class="metric-foot"><span class="tiny-dot sage-dot"></span> Across all categories</div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon peach">₹</span><span class="metric-caption">THIS MONTH</span></div><strong id="metricSpend">₹0</strong><p>Family expenses recorded</p><div class="metric-foot"><span class="tiny-dot peach-dot"></span> Based on entered expenses</div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon yellow">⌁</span><span class="metric-caption">NEEDS ATTENTION</span></div><strong id="metricLow">0</strong><p>Low-stock items</p><div class="metric-foot"><span class="tiny-dot yellow-dot"></span> Check before your next shop</div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">◷</span><span class="metric-caption">FAMILY MEMBERS</span></div><strong id="metricMembers">1</strong><p>People in this household</p><div class="metric-foot"><span class="tiny-dot blue-dot"></span> Shared family space</div></article>
+          </div>
+          <div class="content-grid">
+            <article class="surface-card stock-card"><div class="card-heading"><div><h3>Stock to keep an eye on</h3><p class="muted">Items approaching their minimum level.</p></div><button class="text-button" data-goto="inventory">View all →</button></div><div id="lowStockList" class="empty-state compact-empty"><span>✳</span><strong>All looking good</strong><p>Add household items to start tracking stock.</p></div></article>
+            <article class="surface-card spending-card"><div class="card-heading"><div><h3>Family spending</h3><p class="muted">Your recorded expenses this month.</p></div><span class="chart-period">THIS MONTH</span></div><div class="spend-total" id="overviewSpend">₹0</div><div class="mini-chart" id="spendMiniChart"><div class="chart-empty">Add expenses to see your spending pattern.</div></div><div class="chart-legend"><span><i></i> Recorded expenses</span><span id="spendEntryCount">0 entries</span></div></article>
+          </div>
+          <div class="section-heading lower-heading"><div><h3>Recent household activity</h3><p class="muted">Purchases and usage your family has recorded.</p></div><button class="text-button" data-goto="activity">See activity →</button></div>
+          <div class="surface-card table-card"><div id="recentActivity" class="empty-state"><span>↗</span><strong>Your family activity will appear here</strong><p>Record a purchase or usage entry to get started.</p></div></div>
+        </section>
+
+        <section id="page-inventory" class="page">
+          <div class="page-title-row"><div><span class="eyebrow">EVERYDAY ESSENTIALS</span><h1>Home inventory</h1><p class="muted">Know what’s at home and what needs replenishing.</p></div><button class="btn btn-primary" id="addItemButton">＋ Add household item</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Search your household items..."></div><select id="categoryFilter"><option value="all">All categories</option><option>Groceries</option><option>Dairy</option><option>Vegetables</option><option>Cleaning</option><option>Personal care</option><option>Other essentials</option></select><select id="stockFilter"><option value="all">All stock levels</option><option value="low">Low stock</option><option value="healthy">Healthy stock</option></select></div>
+          <div class="surface-card table-card"><div class="table-scroll"><table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>AVAILABLE</th><th>MINIMUM LEVEL</th><th>LAST PURCHASE</th><th>STATUS</th><th></th></tr></thead><tbody id="inventoryRows"></tbody></table></div><div id="inventoryEmpty" class="empty-state"><span>▤</span><strong>Your home inventory starts here</strong><p>Add the essentials your family uses regularly.</p><button class="btn btn-secondary" id="emptyAddItem">＋ Add first item</button></div></div>
+        </section>
+
+        <section id="page-activity" class="page">
+          <div class="page-title-row"><div><span class="eyebrow">THE STORY OF YOUR STOCK</span><h1>Purchases & usage</h1><p class="muted">Record what comes into your home and what your family uses.</p></div><div class="button-row"><button class="btn btn-secondary" id="recordUsageButton">− Record usage</button><button class="btn btn-primary" id="recordPurchaseButton">＋ Record purchase</button></div></div>
+          <div class="info-strip"><span>✳</span><p><strong>Why keep a history?</strong> Your purchase and usage records help GharSense understand consumption patterns and estimate when essentials may run out.</p></div>
+          <div class="surface-card table-card"><div class="table-scroll"><table><thead><tr><th>DATE</th><th>ITEM</th><th>ACTIVITY</th><th>QUANTITY</th><th>AMOUNT</th><th>RECORDED BY</th></tr></thead><tbody id="activityRows"></tbody></table></div><div id="activityEmpty" class="empty-state"><span>↗</span><strong>No activity recorded yet</strong><p>Record a purchase or usage entry to build your household history.</p></div></div>
+        </section>
+
+        <section id="page-expenses" class="page">
+          <div class="page-title-row"><div><span class="eyebrow">PLAN WITH PEACE OF MIND</span><h1>Family expenses</h1><p class="muted">Keep household spending visible and easier to plan.</p></div><button class="btn btn-primary" id="addExpenseButton">＋ Add expense</button></div>
+          <div class="expense-summary"><article class="surface-card expense-total"><span class="metric-caption">RECORDED THIS MONTH</span><strong id="expenseMonthTotal">₹0</strong><p class="muted">Expenses entered for the current month</p></article><article class="surface-card expense-total"><span class="metric-caption">MONTHLY FAMILY BUDGET</span><strong id="expenseBudget">Not set</strong><p class="muted">Update your household settings to add a budget.</p></article><article class="surface-card expense-total"><span class="metric-caption">BUDGET REMAINING</span><strong id="expenseRemaining">—</strong><p class="muted">Based on recorded expenses and budget.</p></article></div>
+          <div class="surface-card table-card"><div class="card-heading"><div><h3>Expense history</h3><p class="muted">Your family's recorded household expenses.</p></div></div><div class="table-scroll"><table><thead><tr><th>DATE</th><th>DESCRIPTION</th><th>CATEGORY</th><th>AMOUNT</th><th>RECORDED BY</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div><div id="expenseEmpty" class="empty-state"><span>₹</span><strong>No expenses yet</strong><p>Add household expenses to track your family's spending.</p></div></div>
+        </section>
+
+        <section id="page-forecast" class="page">
+          <div class="page-title-row"><div><span class="eyebrow">TURN HISTORY INTO A PLAN</span><h1>Forecast studio</h1><p class="muted">Explore household consumption patterns using time-series methods.</p></div><span class="subtle-tag">TIME SERIES ANALYSIS</span></div>
+          <div class="info-strip"><span>⌁</span><p>Forecasts are calculated from your recorded purchase and usage history. More regular records generally produce more useful estimates. Results are planning estimates, not guarantees.</p></div>
+          <div class="forecast-layout"><div class="surface-card forecast-controls"><h3>Build a forecast</h3><p class="muted">Choose an item and forecasting method.</p><label>Household item<select id="forecastItem"><option value="">Select an item</option></select></label><label>Forecasting method<select id="forecastMethod"><option value="ma">Moving Average</option><option value="ses">Simple Exponential Smoothing</option><option value="holt">Holt's Linear Trend</option><option value="hw">Holt-Winters (additive)</option><option value="regression">Linear Regression</option></select></label><label>Forecast horizon<select id="forecastHorizon"><option value="7">Next 7 days</option><option value="14">Next 14 days</option><option value="30" selected>Next 30 days</option></select></label><button class="btn btn-primary btn-wide" id="runForecastButton">Run forecast <span>→</span></button><div class="method-note" id="methodNote">Moving Average smooths short-term fluctuations by averaging recent observations.</div></div><div class="surface-card forecast-result" id="forecastResult"><div class="forecast-placeholder"><div class="forecast-icon">⌁</div><h3>Your forecast will appear here</h3><p>Select an item with usage history and run a forecast to explore its expected consumption.</p><span class="subtle-tag">YOUR DATA · YOUR FORECAST</span></div></div></div>
+          <div class="section-heading lower-heading"><div><h3>Model evaluation</h3><p class="muted">Back-test the selected method against the most recent observations.</p></div></div>
+          <div class="surface-card evaluation-card" id="evaluationCard"><div class="evaluation-placeholder">Model evaluation will be available when enough usage history has been recorded.</div></div>
+          <div class="method-grid"><div class="method-tile"><strong>Trend & smoothing</strong><p>Moving Average, SES and Holt methods help identify level and trend.</p></div><div class="method-tile"><strong>Seasonality</strong><p>Holt-Winters can model repeating patterns when enough history exists.</p></div><div class="method-tile"><strong>Evaluation</strong><p>MAE, RMSE and MAPE help compare forecast accuracy on held-out records.</p></div></div>
+        </section>
+
+        <section id="page-insights" class="page">
+          <div class="page-title-row"><div><span class="eyebrow">SMALL PATTERNS, USEFUL CLUES</span><h1>Family insights</h1><p class="muted">Helpful observations based on what your household records.</p></div><span class="subtle-tag">UPDATED FROM YOUR DATA</span></div>
+          <div id="insightsList" class="insights-grid"><div class="surface-card empty-state"><span>✳</span><strong>Your household insights will grow with your records</strong><p>Add items, purchases, usage and expenses to uncover patterns.</p></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">YOUR HOME</span><h2 id="modalTitle">Add household item</h2></div><button class="modal-close" id="modalClose" aria-label="Close">×</button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+
+  <template id="setupTemplate">
+    <form id="setupForm" class="modal-form">
+      <p class="muted">Let’s set up a shared space for the people and essentials in your home.</p>
+      <label>Family / household name<input name="homeName" placeholder="e.g. The Sharma Home" required maxlength="60"></label>
+      <label>Number of family members<input name="members" type="number" min="1" max="30" value="4" required></label>
+      <label>Monthly household budget (₹)<input name="budget" type="number" min="0" step="100" placeholder="e.g. 15000"></label>
+      <button class="btn btn-primary btn-wide" type="submit">Create our family space →</button>
+    </form>
+  </template>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
